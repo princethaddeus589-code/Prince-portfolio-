@@ -22,11 +22,25 @@ export const profile = {
 };
 
 export const skills = [
-  { group: "Frontend", items: ["React", "Vite", "JavaScript", "HTML & CSS"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "Paystack"] },
-  { group: "Cloud", items: ["Firebase", "Cloudinary", "GitHub", "Vercel"] },
+  { group: "Frontend", items: [
+    { name: "React", icon: "react" },
+    { name: "Vite", icon: "vite" },
+    { name: "JavaScript", icon: "javascript" },
+    { name: "HTML & CSS", icon: "html5" },
+  ]},
+  { group: "Backend", items: [
+    { name: "Node.js", icon: "nodedotjs" },
+    { name: "Express", icon: "express" },
+    { name: "REST APIs", icon: "" },
+    { name: "Paystack", icon: "paystack" },
+  ]},
+  { group: "Cloud", items: [
+    { name: "Firebase", icon: "firebase" },
+    { name: "Cloudinary", icon: "cloudinary" },
+    { name: "GitHub", icon: "github" },
+    { name: "Vercel", icon: "vercel" },
+  ]},
 ];
-
 // image: file inside the "public" folder ("" shows a colour panel instead)
 // link: where the card opens (live site or GitHub repo)
 export const projects = [
