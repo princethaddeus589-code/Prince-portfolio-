@@ -18,14 +18,16 @@ export const skills = [
   { group: "Cloud", items: ["Firebase", "Cloudinary", "GitHub", "Vercel"] },
 ];
 
-// "link" is where the card opens. Put your live site, or the GitHub repo.
+// image: file inside the "public" folder (leave "" to show a colour panel instead)
+// link: where the card opens (live site or GitHub repo)
 export const projects = [
   {
     name: "Flare",
     kind: "Services & products marketplace",
     text: "Sellers list what they sell or do, customers pay with Paystack, chat and leave reviews. Includes an admin dashboard.",
     tags: ["React", "Firebase", "Paystack"],
-    colors: ["#8A3A1F", "#2A130B"],
+    colors: ["#FF4A1C", "#7A1D00"],
+    image: "/flare.jpg",
     link: "https://github.com/princethaddeus589-code",
   },
   {
@@ -33,7 +35,8 @@ export const projects = [
     kind: "Movie streaming app",
     text: "A Netflix-style app with profiles, a featured hero, My List and real movie data from TMDB.",
     tags: ["React", "TMDB", "Firebase"],
-    colors: ["#6B1D22", "#1E0A0C"],
+    colors: ["#C2202A", "#1E0A0C"],
+    image: "",
     link: "https://thaddeus-hub-one.vercel.app",
   },
   {
@@ -41,23 +44,35 @@ export const projects = [
     kind: "Games with an AI opponent",
     text: "Tic-tac-toe with a hard AI, plus chess, ludo and whot. Play offline or challenge friends by username.",
     tags: ["React", "Game AI", "Firebase"],
-    colors: ["#7A4A2E", "#22160D"],
+    colors: ["#F28A1C", "#5A2A06"],
+    image: "/gridduel.jpg",
     link: "https://github.com/princethaddeus589-code",
   },
   {
     name: "P&V",
     kind: "Couple memories app",
-    text: "A private space for two people to keep photos and videos, with Cloudinary storage and Firebase accounts.",
+    text: "A private space for two people to keep photos and videos, with Face ID lock, Cloudinary storage and Firebase accounts.",
     tags: ["Vite", "Firebase", "Cloudinary"],
-    colors: ["#7C3453", "#26101B"],
+    colors: ["#B4456F", "#26101B"],
+    image: "/pv.jpg",
     link: "https://p-v-omega.vercel.app",
   },
   {
     name: "Portfolia",
-    kind: "Portfolio builder",
-    text: "Anyone can pick a template and build a portfolio. Express and Firebase handle sign-up, sign-in and saved data.",
+    kind: "AI portfolio builder",
+    text: "Pick a template, let AI write your bio and projects, and share a live website in minutes. Built for everyone, not just developers.",
     tags: ["React", "Express", "Firebase"],
-    colors: ["#3F4378", "#14152B"],
+    colors: ["#9BD21D", "#14152B"],
+    image: "/portfolia.jpg",
     link: "https://github.com/princethaddeus589-code/Backend-connected-",
+  },
+  {
+    name: "T base",
+    kind: "Music streaming app",
+    text: "A Spotify-style app to stream and download music across all genres, with accounts and a backend.",
+    tags: ["React", "Firebase", "Node.js"],
+    colors: ["#2B2B2B", "#0B0B0B"],
+    image: "",
+    link: "https://github.com/princethaddeus589-code",
   },
 ];
