@@ -9,7 +9,9 @@ export const profile = {
   phoneLink: "+2349066444592",
   github: "https://github.com/princethaddeus589-code",
   githubLabel: "princethaddeus589-code",
-  photo: "/prince.jpg",
+  cutout: "/prince-cutout.webp",
+  about:
+    "I'm a full stack developer who builds websites and apps of every kind. I care about how a product looks on a phone and whether every button does its job, so accounts, payments, uploads and chat are built for real use, not as demos.",
 };
 
 export const skills = [
@@ -18,7 +20,7 @@ export const skills = [
   { group: "Cloud", items: ["Firebase", "Cloudinary", "GitHub", "Vercel"] },
 ];
 
-// image: file inside the "public" folder (leave "" to show a colour panel instead)
+// image: file inside the "public" folder ("" shows a colour panel instead)
 // link: where the card opens (live site or GitHub repo)
 export const projects = [
   {
@@ -26,7 +28,7 @@ export const projects = [
     kind: "Services & products marketplace",
     text: "Sellers list what they sell or do, customers pay with Paystack, chat and leave reviews. Includes an admin dashboard.",
     tags: ["React", "Firebase", "Paystack"],
-    colors: ["#FF4A1C", "#7A1D00"],
+    colors: ["#FF4A1C", "#4A1200"],
     image: "/flare.jpg",
     link: "https://github.com/princethaddeus589-code",
   },
@@ -44,7 +46,7 @@ export const projects = [
     kind: "Games with an AI opponent",
     text: "Tic-tac-toe with a hard AI, plus chess, ludo and whot. Play offline or challenge friends by username.",
     tags: ["React", "Game AI", "Firebase"],
-    colors: ["#F28A1C", "#5A2A06"],
+    colors: ["#F28A1C", "#4A2406"],
     image: "/gridduel.jpg",
     link: "https://github.com/princethaddeus589-code",
   },
@@ -60,9 +62,9 @@ export const projects = [
   {
     name: "Portfolia",
     kind: "AI portfolio builder",
-    text: "Pick a template, let AI write your bio and projects, and share a live website in minutes. Built for everyone, not just developers.",
+    text: "Pick a template, let AI write your bio and projects, and share a live website in minutes. Built for everyone.",
     tags: ["React", "Express", "Firebase"],
-    colors: ["#9BD21D", "#14152B"],
+    colors: ["#7DB015", "#14152B"],
     image: "/portfolia.jpg",
     link: "https://github.com/princethaddeus589-code/Backend-connected-",
   },
@@ -71,7 +73,7 @@ export const projects = [
     kind: "Music streaming app",
     text: "A Spotify-style app to stream and download music across all genres, with accounts and a backend.",
     tags: ["React", "Firebase", "Node.js"],
-    colors: ["#2B2B2B", "#0B0B0B"],
+    colors: ["#33415F", "#0B1020"],
     image: "",
     link: "https://github.com/princethaddeus589-code",
   },
