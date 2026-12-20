@@ -1,34 +1,19 @@
 import { useEffect, useState } from "react";
 import Scene from "./Scene.jsx";
+import LaptopScene from "./components/LaptopScene.jsx";
+import Showcase from "./components/Showcase.jsx";
 import { profile, skills, projects } from "./data.js";
 
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 
 const NAV = [
   ["home", "Home"],
+  ["craft", "Craft"],
+  ["work", "Work"],
   ["about", "About"],
-  ["portfolio", "Portfolio"],
+  ["portfolio", "Projects"],
   ["contact", "Contact"],
 ];
-
-/* faint contour lines behind the dark sections */
-function Topo() {
-  const rings = Array.from({ length: 14 }, (_, i) => 40 + i * 46);
-  return (
-    <svg className="topo" aria-hidden="true" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <filter id="warp" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.005" numOctaves="2" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="140" />
-        </filter>
-      </defs>
-      <g fill="none" stroke="#1B2B52" strokeWidth="1.4" filter="url(#warp)">
-        {rings.map((r) => <ellipse key={"a" + r} cx="300" cy="260" rx={r * 1.5} ry={r} />)}
-        {rings.map((r) => <ellipse key={"b" + r} cx="950" cy="700" rx={r * 1.4} ry={r * 0.9} />)}
-      </g>
-    </svg>
-  );
-}
 
 function Nav() {
   const [active, setActive] = useState("home");
@@ -60,26 +45,37 @@ export default function App() {
 
   return (
     <>
-      <Topo />
       <Nav />
+      <a className="hire" href={wa} target="_blank" rel="noreferrer">Hire me <Arrow /></a>
       <Scene />
+      <LaptopScene />
+      <Showcase />
 
       <main className="after">
         {/* ABOUT */}
         <section className="about" id="about">
-          <h2 className="sec-title">About Me</h2>
-          <div className="wrap about-grid">
-            <div className="about-left">
-              <p className="hi">Hi, I'm</p>
-              <h3 className="name">Prince<br />Thaddeus</h3>
-              <a className="btn" href={wa} target="_blank" rel="noreferrer">WhatsApp me <Arrow /></a>
+          <div className="wrap about-hero">
+            <p className="eyebrow">About me</p>
+            <h2 className="serif big">Hi, I'm Prince.<br /><em>I build products people actually use.</em></h2>
+            <div className="about-stage">
+              <div className="float f-left">
+                <b>{profile.highlights[0][0]}</b>
+                <span>{profile.highlights[0][1]}</span>
+              </div>
+              <div className="about-photo">
+                <img src={profile.cutout} alt="Prince Thaddeus in a black suit" />
+              </div>
+              <div className="float f-right">
+                <b>{profile.highlights[1][0]}</b>
+                <span>{profile.highlights[1][1]}</span>
+              </div>
             </div>
-            <div className="about-photo">
-              <img src={profile.cutout} alt="Prince Thaddeus in a black suit" />
-            </div>
-            <div className="about-right">
-              <p>{profile.about}</p>
-              <a className="btn" href="#portfolio">View Projects <Arrow /></a>
+            <div className="about-copy">
+              {profile.about.map((t) => <p key={t}>{t}</p>)}
+              <div className="about-btns">
+                <a className="btn-dark" href="#portfolio">View projects <Arrow /></a>
+                <a className="btn-light" href={wa} target="_blank" rel="noreferrer">WhatsApp me <Arrow /></a>
+              </div>
             </div>
           </div>
 
@@ -95,7 +91,7 @@ export default function App() {
 
         {/* PORTFOLIO */}
         <section className="portfolio" id="portfolio">
-          <h2 className="sec-title">Portfolio</h2>
+          <h2 className="sec-title serif">Selected <em>projects</em></h2>
           <p className="sec-sub">Real products I designed, built and deployed.</p>
           <div className="wrap grid">
             {projects.map((p) => (
@@ -124,7 +120,7 @@ export default function App() {
 
         {/* CONTACT */}
         <section className="contact" id="contact">
-          <h2 className="sec-title">Contact</h2>
+          <h2 className="sec-title serif">Let's <em>talk</em></h2>
           <p className="sec-sub">Tell me what you need. A website, an app, or an idea that isn't clear yet.</p>
           <div className="wrap contact-grid">
             {contacts.map(([label, value, href]) => (
