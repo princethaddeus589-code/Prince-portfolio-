@@ -83,7 +83,18 @@ export default function App() {
             {skills.map((g) => (
               <div className="skill" key={g.group}>
                 <h4>{g.group}</h4>
-                <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                <ul>
+  {g.items.map((i) => (
+    <li key={i.name}>
+      {i.icon ? (
+        <img src={`https://cdn.simpleicons.org/${i.icon}`} alt="" width="28" height="28" loading="lazy" />
+      ) : (
+        <span className="api">{"{ }"}</span>
+      )}
+      <span>{i.name}</span>
+    </li>
+  ))}
+</ul>
               </div>
             ))}
           </div>
