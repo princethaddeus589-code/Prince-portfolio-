@@ -1,3 +1,4 @@
+import Intro from "./Intro.jsx";
 import { profile, skills, projects } from "./data.js";
 
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
@@ -12,6 +13,8 @@ export default function App() {
 
   return (
     <>
+      <Intro />
+
       <header className="top">
         <div className="wrap top-row">
           <a href="#top" className="logo">Prince.</a>
@@ -59,6 +62,11 @@ export default function App() {
                 >
                   <span className="card-title">{p.name}</span>
                   <small>{p.tags.join("  ·  ")}</small>
+                  {p.image && (
+                    <div className="phone">
+                      <img src={p.image} alt={`${p.name} app screenshot`} loading="lazy" />
+                    </div>
+                  )}
                 </div>
                 <div className="card-cap">
                   <div>
