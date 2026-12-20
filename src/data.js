@@ -10,8 +10,15 @@ export const profile = {
   github: "https://github.com/princethaddeus589-code",
   githubLabel: "princethaddeus589-code",
   cutout: "/prince-cutout.webp",
-  about:
-    "I'm a full stack developer who builds websites and apps of every kind. I care about how a product looks on a phone and whether every button does its job, so accounts, payments, uploads and chat are built for real use, not as demos.",
+  about: [
+    "I'm Prince Thaddeus, a full stack developer who turns ideas into fast, polished products that are live on the internet, not stuck in a design file.",
+    "From a services marketplace with Paystack payments and an admin dashboard, to an AI portfolio builder and a game platform with a hard AI opponent, I own the whole journey: interface, API, database, payments and deployment.",
+    "Working with me means one person who ships. Clear communication, mobile-first interfaces that feel right in the hand, and clean, secure code that is ready to grow with your business.",
+  ],
+  highlights: [
+    ["Turn ideas into products.", "From a rough thought to a live, working app."],
+    ["Built for real use.", "Accounts, payments, uploads and chat. No demos."],
+  ],
 };
 
 export const skills = [
@@ -33,15 +40,6 @@ export const projects = [
     link: "https://github.com/princethaddeus589-code",
   },
   {
-    name: "Thaddeus Hub",
-    kind: "Movie streaming app",
-    text: "A Netflix-style app with profiles, a featured hero, My List and real movie data from TMDB.",
-    tags: ["React", "TMDB", "Firebase"],
-    colors: ["#C2202A", "#1E0A0C"],
-    image: "",
-    link: "https://thaddeus-hub-one.vercel.app",
-  },
-  {
     name: "Grid Duel",
     kind: "Games with an AI opponent",
     text: "Tic-tac-toe with a hard AI, plus chess, ludo and whot. Play offline or challenge friends by username.",
@@ -51,15 +49,6 @@ export const projects = [
     link: "https://github.com/princethaddeus589-code",
   },
   {
-    name: "P&V",
-    kind: "Couple memories app",
-    text: "A private space for two people to keep photos and videos, with Face ID lock, Cloudinary storage and Firebase accounts.",
-    tags: ["Vite", "Firebase", "Cloudinary"],
-    colors: ["#B4456F", "#26101B"],
-    image: "/pv.jpg",
-    link: "https://p-v-omega.vercel.app",
-  },
-  {
     name: "Portfolia",
     kind: "AI portfolio builder",
     text: "Pick a template, let AI write your bio and projects, and share a live website in minutes. Built for everyone.",
@@ -67,14 +56,5 @@ export const projects = [
     colors: ["#7DB015", "#14152B"],
     image: "/portfolia.jpg",
     link: "https://github.com/princethaddeus589-code/Backend-connected-",
-  },
-  {
-    name: "T base",
-    kind: "Music streaming app",
-    text: "A Spotify-style app to stream and download music across all genres, with accounts and a backend.",
-    tags: ["React", "Firebase", "Node.js"],
-    colors: ["#33415F", "#0B1020"],
-    image: "",
-    link: "https://github.com/princethaddeus589-code",
   },
 ];
