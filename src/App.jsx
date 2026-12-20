@@ -1,117 +1,137 @@
-import Intro from "./Intro.jsx";
+import { useEffect, useState } from "react";
+import Scene from "./Scene.jsx";
 import { profile, skills, projects } from "./data.js";
 
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>;
 
+const NAV = [
+  ["home", "Home"],
+  ["about", "About"],
+  ["portfolio", "Portfolio"],
+  ["contact", "Contact"],
+];
+
+/* faint contour lines behind the dark sections */
+function Topo() {
+  const rings = Array.from({ length: 14 }, (_, i) => 40 + i * 46);
+  return (
+    <svg className="topo" aria-hidden="true" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="warp" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.005" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="140" />
+        </filter>
+      </defs>
+      <g fill="none" stroke="#1B2B52" strokeWidth="1.4" filter="url(#warp)">
+        {rings.map((r) => <ellipse key={"a" + r} cx="300" cy="260" rx={r * 1.5} ry={r} />)}
+        {rings.map((r) => <ellipse key={"b" + r} cx="950" cy="700" rx={r * 1.4} ry={r * 0.9} />)}
+      </g>
+    </svg>
+  );
+}
+
+function Nav() {
+  const [active, setActive] = useState("home");
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+  return (
+    <nav className="pill" aria-label="Main">
+      {NAV.map(([id, label]) => (
+        <a key={id} href={`#${id}`} className={active === id ? "on" : ""}>{label}</a>
+      ))}
+    </nav>
+  );
+}
+
 export default function App() {
+  const wa = `https://wa.me/${profile.whatsapp}`;
   const contacts = [
     ["Email", profile.email, `mailto:${profile.email}`],
-    ["WhatsApp", profile.whatsappDisplay, `https://wa.me/${profile.whatsapp}`],
+    ["WhatsApp", profile.whatsappDisplay, wa],
     ["Call", profile.phone, `tel:${profile.phoneLink}`],
     ["GitHub", profile.githubLabel, profile.github],
   ];
 
   return (
     <>
-      <Intro />
+      <Topo />
+      <Nav />
+      <Scene />
 
-      <header className="top">
-        <div className="wrap top-row">
-          <a href="#top" className="logo">Prince.</a>
-          <nav aria-label="Main">
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="top">
-        {/* HERO */}
-        <section className="hero wrap">
-          <div className="hero-copy">
-            <p className="eyebrow">Web developer · Programmer · Builder of apps</p>
-            <h1><em>Full Stack<br />Developer.</em></h1>
-            <p className="sub">
-              I create websites and apps of every kind. Digital products that are simple, fast and effective.
-            </p>
-            <div className="actions">
-              <a className="btn btn-dark" href="#work">View Work <Arrow /></a>
-              <a className="btn btn-line" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">
-                WhatsApp me
-              </a>
+      <main className="after">
+        {/* ABOUT */}
+        <section className="about" id="about">
+          <h2 className="sec-title">About Me</h2>
+          <div className="wrap about-grid">
+            <div className="about-left">
+              <p className="hi">Hi, I'm</p>
+              <h3 className="name">Prince<br />Thaddeus</h3>
+              <a className="btn" href={wa} target="_blank" rel="noreferrer">WhatsApp me <Arrow /></a>
+            </div>
+            <div className="about-photo">
+              <img src={profile.cutout} alt="Prince Thaddeus in a black suit" />
+            </div>
+            <div className="about-right">
+              <p>{profile.about}</p>
+              <a className="btn" href="#portfolio">View Projects <Arrow /></a>
             </div>
           </div>
-          <div className="hero-photo">
-            <img src={profile.photo} alt="Portrait of Prince Thaddeus in a black suit" />
+
+          <div className="wrap skills">
+            {skills.map((g) => (
+              <div className="skill" key={g.group}>
+                <h4>{g.group}</h4>
+                <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* PROJECTS */}
-        <section className="wrap section" id="work">
-          <div className="sec-head">
-            <h2><em>Projects.</em></h2>
-            <p>{String(projects.length).padStart(2, "0")} selected works</p>
-          </div>
-          <div className="grid">
+        {/* PORTFOLIO */}
+        <section className="portfolio" id="portfolio">
+          <h2 className="sec-title">Portfolio</h2>
+          <p className="sec-sub">Real products I designed, built and deployed.</p>
+          <div className="wrap grid">
             {projects.map((p) => (
               <a className="card" key={p.name} href={p.link} target="_blank" rel="noreferrer">
-                <div
-                  className="card-img"
-                  style={{ background: `linear-gradient(150deg, ${p.colors[0]}, ${p.colors[1]})` }}
-                >
+                <div className="card-img" style={{ background: `linear-gradient(150deg, ${p.colors[0]}, ${p.colors[1]})` }}>
                   <span className="card-title">{p.name}</span>
-                  <small>{p.tags.join("  ·  ")}</small>
                   {p.image && (
                     <div className="phone">
                       <img src={p.image} alt={`${p.name} app screenshot`} loading="lazy" />
                     </div>
                   )}
                 </div>
-                <div className="card-cap">
-                  <div>
-                    <strong>{p.name}</strong>
-                    <span>{p.kind}</span>
+                <div className="card-body">
+                  <div className="card-top">
+                    <h3>{p.name}</h3>
+                    <Arrow />
                   </div>
-                  <Arrow />
+                  <p className="kind">{p.kind}</p>
+                  <p className="text">{p.text}</p>
+                  <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
                 </div>
-                <p className="card-text">{p.text}</p>
               </a>
             ))}
           </div>
         </section>
 
-        {/* ABOUT */}
-        <section className="wrap section about" id="about">
-          <h2><em>About.</em></h2>
-          <div>
-            <p className="big">
-              I'm Prince Thaddeus, a full stack developer. I care about how a product looks on a phone
-              and whether every button does its job.
-            </p>
-            <p className="muted">
-              Accounts, payments, uploads and chat are built for real use, not as demos. From a first sketch to a live
-              link on Vercel, I handle the whole build.
-            </p>
-            <div className="skills">
-              {skills.map((g) => (
-                <div key={g.group}>
-                  <h3>{g.group}</h3>
-                  <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* CONTACT */}
-        <section className="wrap section" id="contact">
-          <h2 className="contact-title"><em>Let's work together.</em></h2>
-          <div className="rows">
+        <section className="contact" id="contact">
+          <h2 className="sec-title">Contact</h2>
+          <p className="sec-sub">Tell me what you need. A website, an app, or an idea that isn't clear yet.</p>
+          <div className="wrap contact-grid">
             {contacts.map(([label, value, href]) => (
-              <a className="row" key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                <span className="row-label">{label}</span>
-                <span className="row-value">{value} <Arrow /></span>
+              <a className="c-card" key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+                <span className="c-label">{label}</span>
+                <span className="c-value">{value}</span>
+                <Arrow />
               </a>
             ))}
           </div>
